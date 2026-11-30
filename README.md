@@ -33,13 +33,7 @@ The app has two modes, switched in the header:
 - **Sample:** bundled deterministic synthetic data. AI answers replay results captured from a Live run, and each is labeled **Sample AI response**. They wait 4 to 8 seconds and show the same steps the Live path runs. Actions are saved in your browser only.
 - **Live:** the same screens against the objects that `sql/setup.sql` creates. AI calls show their measured latency, and actions write to Snowflake tables. If a Live call fails, the app shows the error and does not fall back to sample data.
 
-The five planted findings are documented in [data/README.md](data/README.md). On this synthetic data set:
-
-- 30+ DPD in the 580–619 FICO band rises from 4.0% to 10.1% over 12 months, while every other band eases and the origination mix stays flat.
-- Used-vehicle 84-month loans booked Feb–Apr 2025 reach 12.0% cumulative charge-offs by month 15, against 2.3% for the same loan type booked in other months.
-- Harbor Pre-Owned's first-payment default rate is 22.9% on 2026 contracts, against 1.7% for the book.
-- Sunbelt Motors Group's decline rate climbs from 32% to 42% year over year as used-vehicle LTV passes the 120% policy line.
-- Weekend look-to-book is about 41%, against about 63% on weekdays.
+The app surfaces five planted findings, such as a subprime delinquency creep and a dealer with a first-payment-default cluster. They are documented in [data/README.md](data/README.md).
 
 ## Prerequisites
 
@@ -122,12 +116,16 @@ The ACCOUNTADMIN path appears only in the first block of `setup.sql`, which crea
 - "Add our roll-rate and charge-off definitions to the semantic view, then generate verified queries and run the eval."
 - "Replace the roll-risk points with our collections segmentation, and show me the SQL before you deploy it."
 
+For the full walkthrough, see [Build it with CoCo](BUILD-GUIDE.md#build-it-with-coco).
+
 ## How it's built
 
-- **Stack:** Next.js (App Router), TypeScript, Tailwind CSS, Recharts, and lucide-react. Live mode uses `snowflake-sdk`, with bind variables for every user-supplied value.
-- **Data layer:** `lib/source.ts` defines the interface. Sample mode implements it in `lib/sample-source.ts` (bundled JSON and captured results). Live mode uses the API routes in `app/api/`, via `lib/live-queries.ts` and `lib/agent.ts`.
-- **Synthetic data:** `npm run generate` rebuilds the data and the dealer rows in `sql/setup.sql`. Sample and Live numbers match exactly because both use the same integer hash. This was checked field by field against a Live run for every aggregate, dealer, and queue account.
-- **Hosted example and images:** `npm run build:example` exports the in-browser example to `docs/try/`. `npm run capture` refreshes the screenshots in `docs/images/` and the catalog cards in `docs/catalog/`.
+- **Stack:** Next.js, TypeScript, Tailwind CSS, and Recharts. Live mode uses `snowflake-sdk` with bind variables for every user-supplied value.
+- **Data layer:** `lib/source.ts` is the interface, with a Sample source (bundled JSON) and a Live source (`app/api/`).
+- **Synthetic data:** `npm run generate` rebuilds it; Sample and Live numbers match exactly.
+- **Hosted example and images:** `npm run build:example` exports to `docs/try/`; `npm run capture` refreshes the screenshots and catalog cards.
+
+For the architecture, KPI definitions, and how to adapt the pack with Cortex Code, see [BUILD-GUIDE.md](BUILD-GUIDE.md).
 
 ## License and disclaimer
 
