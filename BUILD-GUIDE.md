@@ -62,8 +62,8 @@ All rates are fractions in the semantic view and shown as percentages in the app
 | 30+ DPD rate | Open contracts 30 or more days past due at month-end | `SUM(dpd30_flag) / SUM(open_flag)` | `dpd30_rate` | Overview, Credit risk | 580–619 band: 4.0% to 10.1% in 12 months (story 1) |
 | Annualized charge-off rate | Month's charge-offs, annualized, over open balance | `charge_offs × 12 / open_balance` | `total_charge_offs`, `open_balance_amount` | Overview | — |
 | Cumulative charge-offs by vintage | Charge-offs to date over original balance, by months on book | `SUM(charge_off_amount) / SUM(amount)` by vintage and month on book | `PAYMENTS_MONTHLY`, `CONTRACTS` | Credit risk | Used 84-month, Feb–Apr 2025: 12.0% at month 15, against 2.3% (story 2) |
-| First-payment default rate | Funded contracts whose first payment went 30+ days past due | `SUM(fpd_flag) / COUNT(contract_id)`, contracts funded by Sep 2026 | `first_payment_default_rate` | Dealer performance | Harbor Pre-Owned: 22.9% (47 of 205), against 1.7% for the book (story 3) |
-| Roll-risk score | Points ranking a 30–89 DPD account's chance of rolling further, 0 to 91 | Delinquency + FICO band + LTV + term + loan-age points | `COLLECTIONS_QUEUE.roll_risk_score` | Collections queue | 6,531 accounts in the October 2026 queue |
+| First-payment default rate | Funded contracts whose first payment went 30+ days past due | `SUM(fpd_flag) / COUNT(contract_id)`, contracts funded Jan–Sep 2026 | `first_payment_default_rate` | Dealer performance | Harbor Pre-Owned: 22.9% (47 of 205), against 1.7% for the book (story 3) |
+| Roll-risk score | Points ranking a 30–89 DPD account's chance of rolling further, 27 to 91 | Delinquency + FICO band + LTV + term + loan-age points | `COLLECTIONS_QUEUE.roll_risk_score` | Collections queue | 6,531 accounts in the October 2026 queue |
 | Target attainment | Dealer funded units over target units | `SUM(funded_units) / SUM(target_funded_units)` | `target_attainment` | Dealer performance | — |
 
 Dashes mean the value isn't a planted story; read it in the app. The roll-risk point values are listed in [data/README.md](data/README.md#generation-rules-summary).
@@ -76,7 +76,7 @@ Open the cloned repository in Cortex Code and work through these phases. Each en
    Done when you can say which metric backs each KPI above.
 2. **Deploy it as-is.** Follow the README's Live mode steps, then: "Ask the agent the seven suggested questions and compare the answers with Sample mode."
    Done when the numbers match.
-3. **Map your data.** "Using the worksheet in BUILD-GUIDE.md, create views over my loan, application, and month-end payment tables with the pack's column names, read-only, and list any column I'm missing."
+3. **Map your data.** "Using the Map your data table in BUILD-GUIDE.md, create views over my loan, application, and month-end payment tables with the pack's column names, read-only, and list any column I'm missing."
    Done when the views return rows with the pack's column names and one row per contract per month.
 4. **Adapt the KPIs.** "Change the charge-off definition to net of recoveries and our 30+ DPD rule, update the semantic view, add verified queries, and run the eval."
    Done when every KPI above reproduces your definitions.
