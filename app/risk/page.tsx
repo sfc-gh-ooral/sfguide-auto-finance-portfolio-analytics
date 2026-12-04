@@ -35,7 +35,7 @@ export default function Risk() {
             <ResponsiveContainer>
               <LineChart data={dpdSeries(a)} margin={{ top: 6, right: 8, left: -6, bottom: 0 }}>
                 <CartesianGrid vertical={false} />
-                <XAxis dataKey="month" tickLine={false} axisLine={false} interval={2} />
+                <XAxis dataKey="month" tickLine={false} axisLine={false} interval="equidistantPreserveEnd" minTickGap={14} />
                 <YAxis tickLine={false} axisLine={false} tickFormatter={(v) => `${(v * 100).toFixed(0)}%`} width={40} />
                 <Tooltip formatter={(v) => fmtPct(Number(v))} />
                 <Legend iconType="plainline" wrapperStyle={{ fontSize: 12 }} />
@@ -99,7 +99,31 @@ export default function Risk() {
             </div>
           </div>
           {!rates || !matrix ? <Skeleton h={220} /> : (
-            <div className="overflow-x-auto">
+            <div>
+              {/* Phones: one block per starting bucket so the 90+ and charge-off columns stay visible. */}
+              <div className="md:hidden space-y-3">
+                {FROM.map((f, i) => (
+                  <div key={f} className="rounded-xl border p-3" style={{ borderColor: 'var(--border)' }}>
+                    <div className="flex items-baseline justify-between text-sm">
+                      <span className="font-semibold">From {f}</span>
+                      <span className="text-xs tabular-nums" style={{ color: 'var(--text-3)' }}>{fmtInt(matrix[i].reduce((s, v) => s + v, 0))} accounts</span>
+                    </div>
+                    <dl className="mt-2 grid grid-cols-5 gap-1 text-center">
+                      {rates[i].map((r, j) => {
+                        const bad = j > i && j > 0, cure = j === 0 && i > 0;
+                        const tone = bad ? 'var(--coral)' : cure ? 'var(--good)' : 'var(--sky)';
+                        return (
+                          <div key={j} className="rounded-lg py-1.5" style={{ background: r ? `color-mix(in srgb, ${tone} ${Math.round(8 + r * 52)}%, transparent)` : 'var(--surface-2)' }}>
+                            <dt className="text-[11px] leading-tight">{TO[j]}</dt>
+                            <dd className="text-xs tabular-nums" style={{ fontWeight: r > 0.3 ? 700 : 500 }}>{r ? fmtPct(r, r < 0.01 ? 2 : 1) : '·'}</dd>
+                          </div>
+                        );
+                      })}
+                    </dl>
+                  </div>
+                ))}
+              </div>
+            <div className="hidden md:block overflow-x-auto">
               <table className="table roll">
                 <thead><tr><th>From \ to</th>{TO.map((t) => <th key={t} className="text-right">{t}</th>)}<th className="text-right">Accounts</th></tr></thead>
                 <tbody>
@@ -120,6 +144,7 @@ export default function Risk() {
                   ))}
                 </tbody>
               </table>
+            </div>
               <p className="mt-3 text-xs" style={{ color: 'var(--text-2)' }}>
                 About {fmtPct(rates[1][2], 0)} of accounts 30-59 days late roll to 60-89 the next month, and {fmtPct(rates[3][4], 0)} of 90+ accounts charge off.
                 Green cells are cures; red cells are roll-forwards.
@@ -135,7 +160,7 @@ export default function Risk() {
               <ResponsiveContainer>
                 <ComposedChart data={mixSeries(a)} margin={{ top: 6, right: 8, left: -6, bottom: 0 }}>
                   <CartesianGrid vertical={false} />
-                  <XAxis dataKey="quarter" tickLine={false} axisLine={false} interval={0} tick={{ fontSize: 10 }} />
+                  <XAxis dataKey="quarter" tickLine={false} axisLine={false} interval="equidistantPreserveEnd" minTickGap={10} />
                   <YAxis tickLine={false} axisLine={false} tickFormatter={(v) => `${(v * 100).toFixed(0)}%`} width={40} />
                   <Tooltip formatter={(v) => fmtPct(Number(v))} />
                   <Legend wrapperStyle={{ fontSize: 12 }} />

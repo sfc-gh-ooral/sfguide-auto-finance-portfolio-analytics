@@ -24,7 +24,7 @@ export function Latency({ ms, model }: { ms?: number; model?: string }) {
 export function ErrorNote({ message }: { message: string }) {
   return (
     <div role="alert" className="card p-4 text-sm" style={{ borderColor: 'var(--coral)', color: 'var(--text)' }}>
-      <strong style={{ color: 'var(--coral)' }}>Live call failed.</strong> {message}
+      <strong style={{ color: 'var(--coral-text)' }}>Live call failed.</strong> {message}
       <div className="mt-1" style={{ color: 'var(--text-3)' }}>Sample data is not substituted in Live mode. Check the connection in .env.local, or switch to Sample.</div>
     </div>
   );

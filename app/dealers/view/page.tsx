@@ -64,7 +64,7 @@ function DealerDetail({ d }: { d: Dealer }) {
           <div className="grid grid-cols-3 gap-2 sm:gap-3">
             {[['Funded volume', fmtUsd(last12(d.fundedCents) / 100)], ['FPD rate, 2026', fmtPct(fpd26)], ['Target attainment', fmtPct(attainment, 0)]].map(([l, v]) => (
               <div key={l} className="min-w-0 rounded-2xl px-3 sm:px-4 py-3" style={{ background: 'rgba(255,255,255,0.07)', border: '1px solid rgba(255,255,255,0.1)' }}>
-                <div className="text-base sm:text-xl font-bold text-white tabular-nums">{v}</div><div className="text-[11px]" style={{ color: '#9DB9B1' }}>{l}</div>
+                <div className="text-base sm:text-xl font-bold text-white tabular-nums">{v}</div><div className="text-[11px]" style={{ color: '#B5CEC7' }}>{l}</div>
               </div>
             ))}
           </div>
@@ -101,7 +101,7 @@ function DealerDetail({ d }: { d: Dealer }) {
             <ResponsiveContainer>
               <ComposedChart data={series} margin={{ top: 6, right: 4, left: -8, bottom: 0 }}>
                 <CartesianGrid vertical={false} />
-                <XAxis dataKey="month" tickLine={false} axisLine={false} interval={2} />
+                <XAxis dataKey="month" tickLine={false} axisLine={false} interval="equidistantPreserveEnd" minTickGap={14} />
                 <YAxis yAxisId="l" domain={[0, 0.7]} tickFormatter={(v) => `${Math.round(v * 100)}%`} tickLine={false} axisLine={false} width={42} />
                 <YAxis yAxisId="r" orientation="right" domain={[80, 150]} tickFormatter={(v) => `${v}%`} tickLine={false} axisLine={false} width={44} />
                 <Tooltip formatter={(v, n) => (n === 'Decline rate' ? fmtPct(Number(v)) : `${Number(v).toFixed(1)}%`)} />
@@ -122,7 +122,7 @@ function DealerDetail({ d }: { d: Dealer }) {
             <ResponsiveContainer>
               <ComposedChart data={fpdSeries} margin={{ top: 6, right: 4, left: -8, bottom: 0 }}>
                 <CartesianGrid vertical={false} />
-                <XAxis dataKey="month" tickLine={false} axisLine={false} interval={2} />
+                <XAxis dataKey="month" tickLine={false} axisLine={false} interval="equidistantPreserveEnd" minTickGap={14} />
                 <YAxis tickFormatter={(v) => `${Math.round(v * 100)}%`} tickLine={false} axisLine={false} width={42} />
                 <Tooltip formatter={(v) => fmtPct(Number(v))} />
                 <Bar dataKey="rate" name="FPD rate" fill="#6A78F0" radius={[6, 6, 0, 0]} />
@@ -178,7 +178,7 @@ function Review({ d }: { d: Dealer }) {
       <label className="text-xs font-semibold block mt-3">Note (optional)
         <input className="input mt-1" value={note} maxLength={500} onChange={(e) => setNote(e.target.value)} placeholder="e.g. pull the last 20 funded deal jackets" /></label>
       <button className="btn btn-primary mt-4" onClick={save} disabled={msg.busy}><Flag className="w-4 h-4" aria-hidden />Assign review to {d.rm}</button>
-      {msg.ok && <p className="mt-3 text-sm flex items-center gap-2" style={{ color: 'var(--good)' }}><CheckCircle2 className="w-4 h-4 shrink-0" aria-hidden />{msg.ok}</p>}
+      {msg.ok && <p className="mt-3 text-sm flex items-center gap-2" style={{ color: 'var(--good-text)' }}><CheckCircle2 className="w-4 h-4 shrink-0" aria-hidden />{msg.ok}</p>}
       {msg.error && <div className="mt-3"><ErrorNote message={msg.error} /></div>}
     </div>
   );

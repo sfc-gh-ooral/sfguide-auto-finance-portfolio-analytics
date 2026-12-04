@@ -52,10 +52,10 @@ export default function Overview() {
               <div key={label} className="min-w-0 rounded-2xl p-3 sm:p-4" style={{ background: 'rgba(255,255,255,0.06)', border: '1px solid rgba(255,255,255,0.1)' }}>
                 <Icon className="w-4 h-4 mb-3" style={{ color: '#9BDB3E' }} aria-hidden />
                 <div className="text-base sm:text-2xl font-bold text-white tabular-nums">{a ? <CountUp value={v} format={f} /> : '…'}</div>
-                <div className="text-[11px] mt-1 leading-snug" style={{ color: '#9DB9B1' }}>{label}</div>
+                <div className="text-[11px] mt-1 leading-snug" style={{ color: '#B5CEC7' }}>{label}</div>
               </div>
             ))}
-            <p className="col-span-3 text-[11px]" style={{ color: '#7FA197' }}>Synthetic book: 1.2M applications, Nov 2024 to Oct 2026.</p>
+            <p className="col-span-3 text-[11px]" style={{ color: '#9DB9B1' }}>Synthetic book: 1.2M applications, Nov 2024 to Oct 2026.</p>
           </div>
         </div>
       </section>
@@ -94,7 +94,7 @@ export default function Overview() {
                     <linearGradient id="g-fund" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#00A396" stopOpacity={0.55} /><stop offset="1" stopColor="#00A396" stopOpacity={0.04} /></linearGradient>
                   </defs>
                   <CartesianGrid vertical={false} />
-                  <XAxis dataKey="month" tickLine={false} axisLine={false} interval={2} />
+                  <XAxis dataKey="month" tickLine={false} axisLine={false} interval="equidistantPreserveEnd" minTickGap={14} />
                   <YAxis yAxisId="l" tickLine={false} axisLine={false} tickFormatter={(v) => `$${v}M`} width={58} />
                   <YAxis yAxisId="r" orientation="right" tickLine={false} axisLine={false} tickFormatter={(v) => `$${v}B`} width={46} />
                   <Tooltip formatter={(v, n) => (n === 'Open balance' ? `$${Number(v).toFixed(2)}B` : `$${Number(v).toFixed(1)}M`)} />
@@ -118,7 +118,7 @@ export default function Overview() {
               <ResponsiveContainer>
                 <ComposedChart data={lossTrend(a)} margin={{ top: 6, right: 8, left: -6, bottom: 0 }}>
                   <CartesianGrid vertical={false} />
-                  <XAxis dataKey="month" tickLine={false} axisLine={false} interval={2} />
+                  <XAxis dataKey="month" tickLine={false} axisLine={false} interval="equidistantPreserveEnd" minTickGap={14} />
                   <YAxis tickLine={false} axisLine={false} tickFormatter={(v) => `${(v * 100).toFixed(1)}%`} width={48} />
                   <Tooltip formatter={(v) => fmtPct(Number(v), 2)} />
                   <Line type="monotone" dataKey="dpd30" name="30+ DPD rate" stroke="#F0A20B" strokeWidth={2.5} dot={false} />
@@ -136,19 +136,19 @@ export default function Overview() {
           <span className="text-xs" style={{ color: 'var(--text-3)' }}>Findings planted in this synthetic data set</span>
         </div>
         <div className="grid md:grid-cols-2 xl:grid-cols-5 gap-4 stagger">
-          <Story href="/risk" tone="var(--amber)" kicker="Credit risk"
+          <Story href="/risk" tone="amber" kicker="Credit risk"
             title={st ? `580-619 band 30+ DPD: ${fmtPct(st.subprime.start)} → ${fmtPct(st.subprime.end)}` : '30+ DPD creeping up in one band'}
             body="The other FICO bands ease over the same 12 months." />
-          <Story href="/risk#vintage" tone="var(--coral)" kicker="Vintage"
+          <Story href="/risk#vintage" tone="coral" kicker="Vintage"
             title={st ? `Feb-Apr 2025 used 84-month loans: ${fmtPct(st.vintage.weak)} charged off` : 'One vintage is losing far more'}
             body={st ? `By month 15 on book, against ${fmtPct(st.vintage.other)} for comparable used 84-month loans.` : 'Compared with comparable loans at the same age.'} />
-          <Story href={st?.harbor ? `/dealers/view?id=${st.harbor.id}` : '/dealers'} tone="var(--indigo)" kicker="Dealer"
+          <Story href={st?.harbor ? `/dealers/view?id=${st.harbor.id}` : '/dealers'} tone="indigo" kicker="Dealer"
             title={st?.harbor ? `Harbor Pre-Owned: ${fmtPct(st.harbor.rate)} first-payment defaults` : 'One dealer has a first-payment-default cluster'}
             body={st?.harbor ? `Against ${fmtPct(st.harbor.book)} for the whole book, on contracts funded Jan-Sep 2026.` : 'Against the whole book.'} />
-          <Story href={st?.sunbelt ? `/dealers/view?id=${st.sunbelt.id}` : '/dealers'} tone="var(--teal)" kicker="Originations"
+          <Story href={st?.sunbelt ? `/dealers/view?id=${st.sunbelt.id}` : '/dealers'} tone="teal" kicker="Originations"
             title={st?.sunbelt ? `Sunbelt Motors Group declines: ${fmtPct(st.sunbelt.prior, 0)} → ${fmtPct(st.sunbelt.recent, 0)}` : 'Sunbelt Motors Group declines are rising'}
             body="Used-vehicle LTV has crept above the 120% policy line." />
-          <Story href="/ask?q=How%20does%20look-to-book%20compare%20on%20weekends%20versus%20weekdays%3F" tone="var(--sky)" kicker="Funding"
+          <Story href="/ask?q=How%20does%20look-to-book%20compare%20on%20weekends%20versus%20weekdays%3F" tone="sky" kicker="Funding"
             title={st ? `Weekend look-to-book ${fmtPct(st.weekend.weekend, 0)} vs ${fmtPct(st.weekend.weekday, 0)} weekdays` : 'Weekend look-to-book drops'}
             body="Approved deals submitted on Saturday and Sunday fund far less often." />
         </div>
@@ -157,11 +157,13 @@ export default function Overview() {
   );
 }
 
-function Story({ href, tone, kicker, title, body }: { href: string; tone: string; kicker: string; title: string; body: string }) {
+function Story({ href, tone, kicker, title, body }: { href: string; tone: 'amber' | 'coral' | 'indigo' | 'teal' | 'sky'; kicker: string; title: string; body: string }) {
+  // The stripe uses the bright hue; the kicker uses its darker text variant for contrast.
+  const ink = tone === 'teal' ? 'var(--teal-strong)' : `var(--${tone}-text)`;
   return (
     <Link href={href} className="card card-hover p-5 block group relative overflow-hidden">
-      <span className="absolute inset-x-0 top-0 h-1" style={{ background: tone }} aria-hidden />
-      <div className="text-[11px] font-bold uppercase tracking-[0.14em]" style={{ color: tone }}>{kicker}</div>
+      <span className="absolute inset-x-0 top-0 h-1" style={{ background: `var(--${tone})` }} aria-hidden />
+      <div className="text-[11px] font-bold uppercase tracking-[0.14em]" style={{ color: ink }}>{kicker}</div>
       <div className="mt-2 font-bold leading-snug">{title}</div>
       <p className="mt-2 text-sm" style={{ color: 'var(--text-2)' }}>{body}</p>
       <span className="mt-3 inline-flex items-center gap-1 text-xs font-semibold" style={{ color: 'var(--teal-strong)' }}>Explore <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-1" aria-hidden /></span>

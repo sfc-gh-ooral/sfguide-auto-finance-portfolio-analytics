@@ -24,7 +24,7 @@ const SHOTS = [
   { name: '01-overview', card: 1, path: '/', wait: 'text=What stands out' },
   { name: '02-credit-risk', card: 2, path: '/risk/', wait: 'text=Roll rates',
     async act(page) { await page.evaluate(() => { const h = document.getElementById('vintage'); window.scrollTo(0, h.getBoundingClientRect().top + window.scrollY - 76); }); } },
-  { name: '03-collections-queue', card: 3, path: '/collections/', wait: 'text=Daniel Baker' },
+  { name: '03-collections-queue', card: 3, path: '/collections/', wait: 'table >> text=Daniel Baker' },
   {
     name: '04-account-summary', card: 4, path: '/collections/view/?id=53529',
     async act(page) {

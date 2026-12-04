@@ -30,14 +30,14 @@ export function Kpi({ label, value, format, delta, deltaFormat, goodWhenUp = tru
   const good = up === goodWhenUp;
   return (
     <div className="card card-hover p-4 relative overflow-hidden">
-      <div className="absolute -right-6 -top-6 w-24 h-24 rounded-full opacity-15" style={{ background: accent }} aria-hidden />
-      <div className="flex items-center gap-2 text-xs font-semibold" style={{ color: 'var(--text-3)' }}>
+      <div className="absolute -right-10 -top-10 w-24 h-24 rounded-full opacity-15" style={{ background: accent }} aria-hidden />
+      <div className="relative flex items-center gap-2 text-xs font-semibold" style={{ color: 'var(--text-3)' }}>
         <span className="w-7 h-7 rounded-lg flex items-center justify-center" style={{ background: `color-mix(in srgb, ${accent} 16%, transparent)`, color: accent }}>{icon}</span>
         {label}
       </div>
       <div className="mt-3 text-[26px] font-bold tabular-nums display"><CountUp value={value} format={format} /></div>
       {delta !== undefined && deltaFormat && (
-        <div className="mt-1 text-xs font-semibold flex items-center gap-1" style={{ color: good ? 'var(--good)' : 'var(--coral)' }}>
+        <div className="mt-1 text-xs font-semibold flex items-center gap-1" style={{ color: good ? 'var(--good-text)' : 'var(--coral-text)' }}>
           {up ? <ArrowUpRight className="w-3.5 h-3.5" aria-hidden /> : <ArrowDownRight className="w-3.5 h-3.5" aria-hidden />}
           {deltaFormat(delta)} <span style={{ color: 'var(--text-3)', fontWeight: 500 }}>vs prior month</span>
         </div>
