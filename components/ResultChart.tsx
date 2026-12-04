@@ -39,7 +39,7 @@ export function ResultChart({ result, kind }: { result: ResultTable; kind?: 'bar
         {asLine ? (
           <LineChart {...common}>
             <CartesianGrid vertical={false} />
-            <XAxis dataKey="x" tickLine={false} axisLine={false} interval="preserveStartEnd" />
+            <XAxis dataKey="x" tickLine={false} axisLine={false} interval="equidistantPreserveEnd" minTickGap={14} />
             <YAxis tickLine={false} axisLine={false} tickFormatter={fmt} width={62} />
             <Tooltip formatter={(v) => fmt(Number(v))} />
             <Line type="monotone" dataKey="y" name={result.columns[yIdx]} stroke="#00A396" strokeWidth={3} dot={{ r: 2.5 }} />
@@ -57,7 +57,7 @@ export function ResultChart({ result, kind }: { result: ResultTable; kind?: 'bar
           <BarChart {...common}>
             <defs><linearGradient id="g-bar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#00A396" /><stop offset="1" stopColor="#9BDB3E" /></linearGradient></defs>
             <CartesianGrid vertical={false} />
-            <XAxis dataKey="x" tickLine={false} axisLine={false} interval={0} tick={{ fontSize: data.length > 6 ? 9 : 11 }} />
+            <XAxis dataKey="x" tickLine={false} axisLine={false} interval="preserveStartEnd" minTickGap={8} tick={{ fontSize: 11 }} />
             <YAxis tickLine={false} axisLine={false} tickFormatter={fmt} width={62} />
             <Tooltip formatter={(v) => fmt(Number(v))} />
             <Bar dataKey="y" name={result.columns[yIdx]} fill="url(#g-bar)" radius={[8, 8, 0, 0]} maxBarSize={56} />

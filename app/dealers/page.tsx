@@ -47,20 +47,20 @@ export default function Dealers() {
           {!data ? Array.from({ length: 3 }, (_, i) => <Skeleton key={i} h={120} />) : <>
             {fpdWatch && (
               <Link href={`/dealers/view?id=${fpdWatch.id}`} className="card card-hover p-5 relative overflow-hidden group">
-                <div className="flex items-center gap-2 text-xs font-semibold" style={{ color: 'var(--indigo)' }}><AlertTriangle className="w-4 h-4" aria-hidden />First-payment defaults, Jan-Sep 2026</div>
+                <div className="flex items-center gap-2 text-xs font-semibold" style={{ color: 'var(--indigo-text)' }}><AlertTriangle className="w-4 h-4" aria-hidden />First-payment defaults, Jan-Sep 2026</div>
                 <div className="mt-2 font-bold text-lg">{fpdWatch.name}</div>
                 <div className="text-xs" style={{ color: 'var(--text-3)' }}>{fpdWatch.state} · {fpdWatch.region} · RM {fpdWatch.rm}</div>
-                <div className="mt-3 text-sm"><strong style={{ color: 'var(--coral)' }}>{fmtPct(fpdRate(fpdWatch))}</strong> vs {fmtPct(bookFpd)} for the book</div>
+                <div className="mt-3 text-sm"><strong style={{ color: 'var(--coral-text)' }}>{fmtPct(fpdRate(fpdWatch))}</strong> vs {fmtPct(bookFpd)} for the book</div>
                 <ArrowUpRight className="absolute right-4 bottom-4 w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" style={{ color: 'var(--teal)' }} aria-hidden />
               </Link>
             )}
             {watch.map((d, i) => (
               <Link key={d.id} href={`/dealers/view?id=${d.id}`} className="card card-hover p-5 relative overflow-hidden group">
                 <span className="absolute right-4 top-4 text-5xl font-black opacity-[0.07] display" aria-hidden>{i + 2}</span>
-                <div className="flex items-center gap-2 text-xs font-semibold" style={{ color: 'var(--coral)' }}><TrendingUp className="w-4 h-4" aria-hidden />{d.declineRecent >= d.declinePrior ? '+' : ''}{((d.declineRecent - d.declinePrior) * 100).toFixed(1)} pts decline rate</div>
+                <div className="flex items-center gap-2 text-xs font-semibold" style={{ color: 'var(--coral-text)' }}><TrendingUp className="w-4 h-4" aria-hidden />{d.declineRecent >= d.declinePrior ? '+' : ''}{((d.declineRecent - d.declinePrior) * 100).toFixed(1)} pts decline rate</div>
                 <div className="mt-2 font-bold text-lg">{d.name}</div>
                 <div className="text-xs" style={{ color: 'var(--text-3)' }}>{d.state} · {d.region} · RM {d.rm}</div>
-                <div className="mt-3 text-sm">{fmtPct(d.declinePrior)} → <strong style={{ color: 'var(--coral)' }}>{fmtPct(d.declineRecent)}</strong> <span style={{ color: 'var(--text-3)' }}>May-Oct 2026 vs a year earlier</span></div>
+                <div className="mt-3 text-sm">{fmtPct(d.declinePrior)} → <strong style={{ color: 'var(--coral-text)' }}>{fmtPct(d.declineRecent)}</strong> <span style={{ color: 'var(--text-3)' }}>May-Oct 2026 vs a year earlier</span></div>
                 <ArrowUpRight className="absolute right-4 bottom-4 w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" style={{ color: 'var(--teal)' }} aria-hidden />
               </Link>
             ))}</>}
@@ -84,7 +84,35 @@ export default function Dealers() {
         </div>
         {!data ? <div className="p-4"><Skeleton h={400} /></div> : (
           <div className="max-h-[640px] overflow-auto">
-            <table className="table">
+            {/* Phones: one stacked row per dealer so no measure hides behind horizontal scroll. */}
+            <ul className="md:hidden divide-y" style={{ borderColor: 'var(--border)' }}>
+              {rows.slice(0, 200).map((d) => {
+                const ch = Math.round((d.declineRecent - d.declinePrior) * 1000) / 1000 || 0;
+                const cells: [string, string, string?][] = [
+                  ['Applications', fmtInt(d.apps)],
+                  ['Approval', fmtPct(d.approved / Math.max(1, d.apps))],
+                  ['Look-to-book', fmtPct(d.funded / Math.max(1, d.approved))],
+                  ['Funded', fmtUsd(d.fundedCents / 100)],
+                  ['FPD 2026', d.funded2026 ? fmtPct(fpdRate(d)) : '—', fpdRate(d) > bookFpd * 3 && d.funded2026 >= 60 ? 'var(--coral-text)' : undefined],
+                  ['Decline trend', `${ch >= 0 ? '+' : ''}${(ch * 100).toFixed(1)} pts`, ch > 0.05 ? 'var(--coral-text)' : ch < -0.05 ? 'var(--good-text)' : undefined],
+                ];
+                return (
+                  <li key={d.id} className="p-4 text-sm" style={{ borderColor: 'var(--border)' }}>
+                    <Link href={`/dealers/view?id=${d.id}`} className="flex items-center gap-2 font-semibold hover:underline"><CarFront className="w-4 h-4 shrink-0" style={{ color: 'var(--teal)' }} aria-hidden />{d.name}</Link>
+                    <div className="text-xs pl-6" style={{ color: 'var(--text-3)' }}>{d.type} · RM {d.rm} · {d.region} · {d.state}</div>
+                    <dl className="mt-2 grid grid-cols-3 gap-x-3 gap-y-2">
+                      {cells.map(([l, v, c]) => (
+                        <div key={l} className="min-w-0">
+                          <dt className="text-[11px]" style={{ color: 'var(--text-3)' }}>{l}</dt>
+                          <dd className="tabular-nums font-semibold" style={c ? { color: c } : undefined}>{v}</dd>
+                        </div>
+                      ))}
+                    </dl>
+                  </li>
+                );
+              })}
+            </ul>
+            <table className="table hidden md:table">
               <thead><tr><th>Dealer</th><th>Region</th><th>Applications</th><th>Approval</th><th>Look-to-book</th><th>Funded</th><th>FPD 2026</th><th>Decline trend</th></tr></thead>
               <tbody>
                 {rows.slice(0, 200).map((d) => {
@@ -98,8 +126,8 @@ export default function Dealers() {
                       <td className="tabular-nums">{fmtPct(d.approved / Math.max(1, d.apps))}</td>
                       <td className="tabular-nums">{fmtPct(d.funded / Math.max(1, d.approved))}</td>
                       <td className="tabular-nums font-semibold">{fmtUsd(d.fundedCents / 100)}</td>
-                      <td className="tabular-nums" style={{ color: fpdRate(d) > bookFpd * 3 && d.funded2026 >= 60 ? 'var(--coral)' : 'var(--text-2)' }}>{d.funded2026 ? fmtPct(fpdRate(d)) : '—'}</td>
-                      <td className="tabular-nums" style={{ color: ch > 0.05 ? 'var(--coral)' : ch < -0.05 ? 'var(--good)' : 'var(--text-2)' }}>{ch >= 0 ? '+' : ''}{(ch * 100).toFixed(1)} pts</td>
+                      <td className="tabular-nums" style={{ color: fpdRate(d) > bookFpd * 3 && d.funded2026 >= 60 ? 'var(--coral-text)' : 'var(--text-2)' }}>{d.funded2026 ? fmtPct(fpdRate(d)) : '—'}</td>
+                      <td className="tabular-nums" style={{ color: ch > 0.05 ? 'var(--coral-text)' : ch < -0.05 ? 'var(--good-text)' : 'var(--text-2)' }}>{ch >= 0 ? '+' : ''}{(ch * 100).toFixed(1)} pts</td>
                     </tr>
                   );
                 })}

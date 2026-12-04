@@ -59,7 +59,31 @@ export default function CollectionsQueue() {
         </div>
         {!data ? <div className="p-4"><Skeleton h={420} /></div> : (
           <div className="max-h-[680px] overflow-auto">
-            <table className="table">
+            {/* Phones: one stacked row per account so no measure hides behind horizontal scroll. */}
+            <ul className="md:hidden divide-y" style={{ borderColor: 'var(--border)' }}>
+              {rows.slice(0, 200).map((a) => (
+                <li key={a.id} className="p-4 space-y-2 text-sm" style={{ borderColor: 'var(--border)' }}>
+                  <div className="flex items-start justify-between gap-3">
+                    <div className="min-w-0">
+                      <Link href={`/collections/view?id=${a.id}`} className="flex items-center gap-2 font-semibold hover:underline"><Headset className="w-4 h-4 shrink-0" style={{ color: 'var(--teal)' }} aria-hidden />{a.borrower}</Link>
+                      <div className="text-xs pl-6 mono" style={{ color: 'var(--text-3)' }}>#{a.id}</div>
+                    </div>
+                    <span className={`dpd ${a.state === '60-89 DPD' ? 'dpd-60' : 'dpd-30'}`}>{a.state}</span>
+                  </div>
+                  <div className="grid grid-cols-2 gap-3 items-center">
+                    <ScoreBar score={a.score} />
+                    <div className="text-right"><span className="text-xs" style={{ color: 'var(--text-3)' }}>Balance </span><span className="tabular-nums font-semibold">${fmtInt(a.balance)}</span></div>
+                  </div>
+                  <div className="flex items-center justify-between gap-3">
+                    <span className="text-xs" style={{ color: 'var(--text-3)' }}>Last 12 months</span>
+                    <History history={a.history} compact />
+                  </div>
+                  <div className="text-xs">{a.newUsed} · {a.term} mo · FICO {a.band} · LTV {a.ltv}% · {a.mob} mo on book</div>
+                  <div className="text-xs"><span style={{ color: 'var(--text-3)' }}>Dealer </span><Link href={`/dealers/view?id=${a.dealerId}`} className="hover:underline">{a.dealer}</Link></div>
+                </li>
+              ))}
+            </ul>
+            <table className="table hidden md:table">
               <thead><tr><th>Borrower</th><th>Status</th><th>Roll-risk</th><th>Balance</th><th>Last 12 months</th><th>Loan</th><th>Dealer</th></tr></thead>
               <tbody>
                 {rows.slice(0, 200).map((a) => (

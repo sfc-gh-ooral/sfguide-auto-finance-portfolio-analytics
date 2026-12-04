@@ -52,7 +52,7 @@ function Detail({ a, collectors }: { a: Account; collectors: string[] }) {
           <div className="grid grid-cols-3 gap-2 sm:gap-3">
             {[['Balance', `$${fmtInt(a.balance)}`], ['Past due (approx.)', `$${fmtInt(pastDue)}`], ['Roll-risk score', `${a.score} of 91`]].map(([l, v]) => (
               <div key={l} className="min-w-0 rounded-2xl px-3 sm:px-4 py-3" style={{ background: 'rgba(255,255,255,0.07)', border: '1px solid rgba(255,255,255,0.1)' }}>
-                <div className="text-base sm:text-xl font-bold text-white tabular-nums">{v}</div><div className="text-[11px]" style={{ color: '#9DB9B1' }}>{l}</div>
+                <div className="text-base sm:text-xl font-bold text-white tabular-nums">{v}</div><div className="text-[11px]" style={{ color: '#B5CEC7' }}>{l}</div>
               </div>
             ))}
           </div>
@@ -153,7 +153,7 @@ function Actions({ a, collectors, pastDue }: { a: Account; collectors: string[];
         <button className="btn" onClick={() => save('ASSIGN')} disabled={msg.busy}><UserRoundCheck className="w-4 h-4" aria-hidden />Assign collector</button>
         <button className="btn btn-primary" onClick={() => save('PROMISE')} disabled={msg.busy || !(Number(amount) > 0)}><CalendarCheck className="w-4 h-4" aria-hidden />Record promise to pay</button>
       </div>
-      {msg.ok && <p className="mt-3 text-sm flex items-center gap-2" style={{ color: 'var(--good)' }}><CheckCircle2 className="w-4 h-4" aria-hidden />{msg.ok}</p>}
+      {msg.ok && <p className="mt-3 text-sm flex items-center gap-2" style={{ color: 'var(--good-text)' }}><CheckCircle2 className="w-4 h-4" aria-hidden />{msg.ok}</p>}
       {msg.error && <div className="mt-3"><ErrorNote message={msg.error} /></div>}
       {log && log.length > 0 && (
         <ul className="mt-4 pt-4 border-t space-y-2 text-sm" style={{ borderColor: 'var(--border)' }}>

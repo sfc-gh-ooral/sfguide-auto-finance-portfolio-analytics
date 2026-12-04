@@ -75,7 +75,7 @@ export function Shell({ children }: { children: ReactNode }) {
                   <span className="block font-semibold">{label}</span>
                   <span className="block text-[11px] opacity-70 group-hover:opacity-100">{hint}</span>
                 </span>
-                {ai && <span className="text-[10px] px-1.5 py-0.5 rounded-md font-bold" style={{ background: 'rgba(0,163,150,0.25)', color: '#7BE8DC' }}>AI</span>}
+                {ai && <span className="text-[11px] px-1.5 py-0.5 rounded-md font-bold" style={{ background: 'rgba(0,163,150,0.25)', color: '#7BE8DC' }}>AI</span>}
               </Link>
             );
           })}
