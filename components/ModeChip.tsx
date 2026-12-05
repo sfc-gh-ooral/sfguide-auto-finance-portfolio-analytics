@@ -3,13 +3,22 @@
 // Header Sample/Live switch. Live needs a Snowflake connection on the server; without one, choosing
 // Live opens setup steps instead (the app never asks for credentials in the browser).
 import { Database, FlaskConical, X } from 'lucide-react';
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { HOSTED_EXAMPLE, REPO } from '@/lib/hosted';
 import { type Mode, setPreferredMode, useMode } from '@/lib/mode';
 
 export function ModeChip() {
   const { mode, configured } = useMode();
   const [help, setHelp] = useState(false);
+  const closeBtn = useRef<HTMLButtonElement>(null);
+  // Escape closes the setup dialog; focus moves into it on open.
+  useEffect(() => {
+    if (!help) return;
+    closeBtn.current?.focus();
+    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') setHelp(false); };
+    document.addEventListener('keydown', onKey);
+    return () => document.removeEventListener('keydown', onKey);
+  }, [help]);
   if (!mode) return <div className="w-[150px] h-[34px] shimmer" aria-hidden />;
 
   const choose = (next: Mode) => {
@@ -36,7 +45,7 @@ export function ModeChip() {
           <div role="dialog" aria-modal="true" aria-labelledby="live-help-title" className="card max-w-lg w-full max-h-[calc(100dvh-2rem)] overflow-y-auto p-6 fade-up" onClick={(e) => e.stopPropagation()}>
             <div className="flex items-start justify-between gap-3 mb-3">
               <h2 id="live-help-title" className="text-lg font-bold">Connect Snowflake to use Live mode</h2>
-              <button className="p-1 rounded" onClick={() => setHelp(false)} aria-label="Close" style={{ color: 'var(--text-2)' }}><X className="w-4 h-4" /></button>
+              <button ref={closeBtn} className="p-1 rounded" onClick={() => setHelp(false)} aria-label="Close" style={{ color: 'var(--text-2)' }}><X className="w-4 h-4" /></button>
             </div>
             {HOSTED_EXAMPLE ? (
               <p className="text-sm" style={{ color: 'var(--text-2)' }}>

@@ -77,7 +77,7 @@ export default function Ask() {
                 <button key={q.id} onClick={() => ask(q.question)} disabled={busy}
                   className="w-full text-left text-sm p-3 rounded-xl border card-hover" style={{ borderColor: 'var(--border)', background: 'var(--surface-2)' }}>
                   {q.question}
-                  <span className="block mt-1 text-[11px] font-semibold" style={{ color: 'var(--indigo)' }}>{q.persona}{q.verified ? ' · verified query' : ''}</span>
+                  <span className="block mt-1 text-[11px] font-semibold" style={{ color: 'var(--indigo-text)' }}>{q.persona}{q.verified ? ' · verified query' : ''}</span>
                 </button>
               ))}
             </div>
