@@ -1909,7 +1909,7 @@ CREATE OR REPLACE SEMANTIC VIEW AUTO_FINANCE_SV
     vq_dpd30_by_band_latest AS (
       QUESTION 'What is the 30+ DPD rate by FICO band last month?'
       ONBOARDING_QUESTION TRUE
-      SQL 'SELECT payment_fico_band, SUM(dpd30_flag) / NULLIF(SUM(open_flag), 0) AS dpd30_rate FROM __payments WHERE snapshot_month = ''2026-10-01'' GROUP BY payment_fico_band ORDER BY payment_fico_band'
+      SQL 'SELECT c.contract_fico_band, SUM(p.dpd30_flag) / NULLIF(SUM(p.open_flag), 0) AS dpd30_rate FROM __payments p JOIN __contracts c ON p.contract_id = c.contract_id WHERE p.snapshot_month = ''2026-10-01'' GROUP BY c.contract_fico_band ORDER BY c.contract_fico_band'
     ),
     vq_dpd30_subprime_trend AS (
       QUESTION 'Show the 30+ DPD rate by month for the 580-619 FICO band'
