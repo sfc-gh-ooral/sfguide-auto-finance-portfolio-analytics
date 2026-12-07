@@ -8,7 +8,7 @@ function getConnectionConfig(): snowflake.ConnectionOptions {
   const database = process.env.SNOWFLAKE_DATABASE;
   const schema = process.env.SNOWFLAKE_SCHEMA ?? 'LENDING';
   const warehouse = process.env.SNOWFLAKE_WAREHOUSE;
-  const role = process.env.SNOWFLAKE_ROLE ?? 'AUTO_FINANCE_DEMO_ROLE';
+  const role = process.env.SNOWFLAKE_ROLE ?? 'AUTO_FINANCE_ROLE';
 
   if (!account || !username || !database || !warehouse) {
     throw new Error(

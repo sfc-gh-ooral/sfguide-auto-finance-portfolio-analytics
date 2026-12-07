@@ -27,7 +27,7 @@ flowchart LR
   end
   subgraph appLayer [App]
     src[lib/source.ts] --> sample[Sample: bundled JSON and captured AI results]
-    src --> live[Live: app/api via snowflake-sdk as AUTO_FINANCE_DEMO_ROLE]
+    src --> live[Live: app/api via snowflake-sdk as AUTO_FINANCE_ROLE]
   end
   live --> sv
   live --> views
