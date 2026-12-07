@@ -1936,7 +1936,7 @@ CREATE OR REPLACE SEMANTIC VIEW AUTO_FINANCE_SV
     ),
     vq_funded_by_region_last_quarter AS (
       QUESTION 'What was funded volume by region last quarter?'
-      SQL 'SELECT d.region, SUM(a.amount_financed) AS funded_amount FROM __applications a JOIN __dealers d ON a.dealer_id = d.dealer_id WHERE a.application_month BETWEEN ''2026-08-01'' AND ''2026-10-01'' GROUP BY d.region ORDER BY funded_amount DESC'
+      SQL 'SELECT * FROM SEMANTIC_VIEW(AUTO_FINANCE_EXAMPLE.LENDING.AUTO_FINANCE_SV DIMENSIONS dealers.region METRICS applications.funded_amount WHERE applications.application_month BETWEEN ''2026-08-01'' AND ''2026-10-01'') ORDER BY funded_amount DESC'
     )
   );
 
