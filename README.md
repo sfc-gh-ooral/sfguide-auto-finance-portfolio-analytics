@@ -73,7 +73,7 @@ Open http://localhost:3000. Without `.env.local`, the app runs in Sample mode.
    ```sql
    ALTER USER <YOUR_USER> SET RSA_PUBLIC_KEY_2 = '<public key body without header lines>';
    ```
-3. **Configure the app.** Copy `.env.example` to `.env.local` and fill in `SNOWFLAKE_ACCOUNT`, `SNOWFLAKE_USERNAME`, and `SNOWFLAKE_PRIVATE_KEY_PATH`. The role defaults to the least-privilege `AUTO_FINANCE_DEMO_ROLE`. `.env.local` is gitignored; never commit it.
+3. **Configure the app.** Copy `.env.example` to `.env.local` and fill in `SNOWFLAKE_ACCOUNT`, `SNOWFLAKE_USERNAME`, and `SNOWFLAKE_PRIVATE_KEY_PATH`. The role defaults to the least-privilege `AUTO_FINANCE_ROLE`. `.env.local` is gitignored; never commit it.
 4. **Run it.** Run `npm run dev`, then pick **Live** in the header. It defaults to Live when a connection is configured. The app never asks for credentials in the browser.
 5. **Clean up.** Run `sql/cleanup.sql` when you're done. It drops everything setup created.
 
@@ -83,7 +83,7 @@ Optional: refresh the captured answers that Sample mode replays. With the app ru
 
 | Object | Name | Notes |
 |---|---|---|
-| Role | `AUTO_FINANCE_DEMO_ROLE` | Least privilege: reads the example data, inserts into the two app tables, and uses the semantic view and agent. Granted to you and to SYSADMIN. |
+| Role | `AUTO_FINANCE_ROLE` | Least privilege: reads the example data, inserts into the two app tables, and uses the semantic view and agent. Granted to you and to SYSADMIN. |
 | Warehouse | `AUTO_FINANCE_WH` | XSMALL, `AUTO_SUSPEND = 60`, starts suspended |
 | Database / schema | `AUTO_FINANCE_EXAMPLE.LENDING` | Everything below lives here |
 | Functions | `HASH32`, `HASH32_STEP2` | Deterministic integer hash used by the generator |
@@ -93,7 +93,9 @@ Optional: refresh the captured answers that Sample mode replays. With the app ru
 | Semantic view | `AUTO_FINANCE_SV` | 5 logical tables, 17 metrics, 25 dimensions, 7 verified queries |
 | Cortex Agent | `AUTO_FINANCE_AGENT` | Tool: Cortex Analyst on `AUTO_FINANCE_SV` |
 
-The ACCOUNTADMIN path appears only in the first block of `setup.sql`, which creates the role and grants `CORTEX_USER`. Everything else runs as SYSADMIN, and the app runs as `AUTO_FINANCE_DEMO_ROLE`.
+**Role rename (December 2026):** the role was previously named `AUTO_FINANCE_DEMO_ROLE`. If you set up the app before the rename, run `sql/cleanup.sql` and then `sql/setup.sql` again, or rename in place with `ALTER ROLE AUTO_FINANCE_DEMO_ROLE RENAME TO AUTO_FINANCE_ROLE;`.
+
+The ACCOUNTADMIN path appears only in the first block of `setup.sql`, which creates the role and grants `CORTEX_USER`. Everything else runs as SYSADMIN, and the app runs as `AUTO_FINANCE_ROLE`.
 
 ### Expected cost and time
 
